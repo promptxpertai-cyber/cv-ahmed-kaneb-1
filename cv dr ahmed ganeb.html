@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ahmed Mohamed Abd El Raheem - Senior Pharmacist</title>
+    
+    <!-- Fonts: Noto Sans for English & Cairo for Arabic -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=Noto+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        medical: {
+                            50: '#f0f9ff',
+                            100: '#e0f2fe',
+                            500: '#0ea5e9', // Boots-like Blue
+                            600: '#0284c7',
+                            800: '#075985',
+                            900: '#0c4a6e', // Deep Navy
+                        }
+                    },
+                    fontFamily: {
+                        en: ['"Noto Sans"', 'sans-serif'],
+                        ar: ['"Cairo"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .fade-in { animation: fadeIn 0.5s ease-in; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        
+        /* Smooth scrolling */
+        html { scroll-behavior: smooth; }
+        
+        /* Print Styles */
+        @media print {
+            .no-print { display: none !important; }
+            body { background: white; color: black; }
+            a { text-decoration: none; color: black; }
+            .shadow-lg, .shadow-xl { box-shadow: none !important; }
+        }
+    </style>
+</head>
+<body class="bg-slate-50 font-en text-slate-800 transition-all duration-300">
+
+    <!-- Navbar / Controls -->
+    <nav class="fixed top-0 w-full bg-white/90 backdrop-blur-md shadow-sm z-50 border-b border-slate-200">
+        <div class="container mx-auto px-4 py-3 flex justify-between items-center">
+            <span class="font-bold text-xl text-medical-900 flex items-center gap-2">
+                <i class="fa-solid fa-prescription-bottle-medical text-medical-600"></i>
+                <span id="nav-name">Ahmed A.</span>
+            </span>
+            <div class="flex gap-3">
+                <button onclick="window.print()" class="no-print p-2 rounded-full hover:bg-slate-100 text-slate-600 transition" title="Print / Save PDF">
+                    <i class="fa-solid fa-print"></i>
+                </button>
+                <button onclick="toggleLanguage()" class="flex items-center gap-2 px-4 py-1.5 bg-medical-900 text-white rounded-full hover:bg-medical-800 transition shadow-md text-sm font-semibold">
+                    <i class="fa-solid fa-globe"></i>
+                    <span id="lang-btn-text">العربية</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content Wrapper -->
+    <main class="container mx-auto px-4 pt-24 pb-12 max-w-5xl">
+        
+        <!-- Header / Hero Section -->
+        <header class="bg-white rounded-3xl shadow-xl overflow-hidden mb-8 border border-slate-100 fade-in">
+            <div class="flex flex-col md:flex-row">
+                <!-- Image Section -->
+                <div class="md:w-1/3 bg-medical-50 relative group h-80 md:h-auto overflow-hidden bg-slate-200 flex items-center justify-center">
+                    
+                    <!-- 
+                        UPDATED: Using the provided URL for the image.
+                    -->
+                    <img src="https://img.sanishtech.com/u/5c87a016fbcb2c672ecba1b2a00b19db.png" 
+                         onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" 
+                         alt="Ahmed Mohamed Profile" 
+                         class="w-full h-full object-cover object-top transition duration-500 group-hover:scale-105 absolute inset-0 z-10">
+                    
+                    <!-- Fallback Icon (Only shows if url is broken) -->
+                    <div class="hidden w-full h-full flex flex-col items-center justify-center text-slate-400 z-0 p-4 text-center">
+                        <i class="fa-solid fa-user-doctor text-6xl mb-2"></i>
+                    </div>
+                    
+                    <div class="absolute bottom-0 left-0 w-full bg-gradient-to-t from-medical-900/80 to-transparent p-4 z-20">
+                        <span class="inline-block px-3 py-1 bg-green-500 text-white text-xs font-bold rounded-full mb-1 shadow-sm">
+                            <i class="fa-solid fa-check-circle me-1"></i> <span class="data-lic">MOH Kuwait Licensed</span>
+                        </span>
+                    </div>
+                </div>
+                
+                <!-- Info Section -->
+                <div class="md:w-2/3 p-8 flex flex-col justify-center">
+                    <h1 class="text-3xl md:text-4xl font-bold text-medical-900 mb-2 data-name">AHMED MOHAMED ABD EL RAHEEM</h1>
+                    <h2 class="text-xl text-medical-600 font-semibold mb-6 data-title">Senior Pharmacist | Retail Operations Specialist</h2>
+                    
+                    <p class="text-slate-600 leading-relaxed mb-6 data-summary">
+                        Results-oriented Senior Pharmacist with over 12 years of experience across high-volume retail chains (Boots, Aldawaeya). Expert in pharmacy operations, sales growth, and clinical care.
+                    </p>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
+                        <a href="tel:+96569020143" class="flex items-center gap-3 p-3 rounded-lg bg-slate-50 hover:bg-medical-50 transition border border-slate-100">
+                            <div class="w-8 h-8 rounded-full bg-medical-100 text-medical-600 flex items-center justify-center">
+                                <i class="fa-solid fa-phone"></i>
+                            </div>
+                            <span class="font-medium">+965 69020143</span>
+                        </a>
+                        <a href="mailto:ahmedganebkhalil@gmail.com" class="flex items-center gap-3 p-3 rounded-lg bg-slate-50 hover:bg-medical-50 transition border border-slate-100">
+                            <div class="w-8 h-8 rounded-full bg-medical-100 text-medical-600 flex items-center justify-center">
+                                <i class="fa-solid fa-envelope"></i>
+                            </div>
+                            <span class="font-medium">ahmedganebkhalil@gmail.com</span>
+                        </a>
+                        <div class="flex items-center gap-3 p-3 rounded-lg bg-slate-50 border border-slate-100">
+                            <div class="w-8 h-8 rounded-full bg-medical-100 text-medical-600 flex items-center justify-center">
+                                <i class="fa-solid fa-location-dot"></i>
+                            </div>
+                            <span class="font-medium data-loc">Hawally, Kuwait</span>
+                        </div>
+                         <div class="flex items-center gap-3 p-3 rounded-lg bg-slate-50 border border-slate-100">
+                            <div class="w-8 h-8 rounded-full bg-medical-100 text-medical-600 flex items-center justify-center">
+                                <i class="fa-solid fa-id-card"></i>
+                            </div>
+                            <span class="font-medium data-lic-status">Active & Transferable</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Grid -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+            
+            <!-- Left Column: Skills & Education -->
+            <div class="space-y-8">
+                
+                <!-- Core Competencies -->
+                <div class="bg-white p-6 rounded-2xl shadow-lg border border-slate-100 fade-in">
+                    <h3 class="text-lg font-bold text-medical-900 border-b pb-3 mb-4 flex items-center gap-2">
+                        <i class="fa-solid fa-bullseye text-medical-500"></i>
+                        <span class="data-skills-title">Core Competencies</span>
+                    </h3>
+                    <div class="flex flex-wrap gap-2" id="skills-container">
+                        <!-- Skills injected via JS -->
+                    </div>
+                </div>
+
+                <!-- Technical Skills -->
+                <div class="bg-white p-6 rounded-2xl shadow-lg border border-slate-100 fade-in">
+                     <h3 class="text-lg font-bold text-medical-900 border-b pb-3 mb-4 flex items-center gap-2">
+                        <i class="fa-solid fa-laptop-medical text-medical-500"></i>
+                        <span class="data-tech-title">Technical Skills</span>
+                    </h3>
+                    <ul class="space-y-2 text-slate-600 text-sm" id="tech-container">
+                         <!-- Tech skills injected via JS -->
+                    </ul>
+                </div>
+
+                 <!-- Education -->
+                 <div class="bg-white p-6 rounded-2xl shadow-lg border border-slate-100 fade-in">
+                    <h3 class="text-lg font-bold text-medical-900 border-b pb-3 mb-4 flex items-center gap-2">
+                        <i class="fa-solid fa-graduation-cap text-medical-500"></i>
+                        <span class="data-edu-title">Education</span>
+                    </h3>
+                    <div class="mb-2">
+                        <h4 class="font-bold text-slate-800 data-degree">B.Sc. Pharmaceutical Sciences</h4>
+                        <p class="text-medical-600 text-sm data-uni">University of Sinai, Egypt</p>
+                        <p class="text-slate-400 text-xs mt-1">2012</p>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Right Column: Experience -->
+            <div class="lg:col-span-2 space-y-8">
+                
+                <div class="bg-white p-8 rounded-2xl shadow-lg border border-slate-100 fade-in">
+                    <h3 class="text-xl font-bold text-medical-900 border-b pb-4 mb-6 flex items-center gap-2">
+                        <i class="fa-solid fa-briefcase text-medical-500"></i>
+                        <span class="data-exp-title">Professional Experience</span>
+                    </h3>
+
+                    <!-- Timeline Items -->
+                    <div class="space-y-8 relative before:absolute before:inset-0 before:ml-5 before:-translate-x-px md:before:mx-auto md:before:translate-x-0 before:h-full before:w-0.5 before:bg-gradient-to-b before:from-transparent before:via-slate-300 before:to-transparent">
+                        
+                        <!-- Job 1 -->
+                        <div class="relative flex items-start group">
+                            <div class="absolute left-0 mt-1 h-3 w-3 rounded-full border-2 border-medical-500 bg-white z-10"></div>
+                            <div class="ml-8 w-full">
+                                <div class="flex flex-col sm:flex-row sm:justify-between sm:items-baseline mb-2">
+                                    <h4 class="text-lg font-bold text-medical-800 data-job1-title">Senior Pharmacist</h4>
+                                    <span class="text-xs font-bold px-2 py-1 bg-medical-50 text-medical-700 rounded data-job1-date">2024 - Present</span>
+                                </div>
+                                <h5 class="text-md font-semibold text-slate-700 mb-2 italic data-job1-comp">Alshaya Group (Boots Pharmacy Chain)</h5>
+                                <ul class="list-disc list-outside ml-4 text-slate-600 text-sm space-y-1 data-job1-desc">
+                                    <!-- Content via JS -->
+                                </ul>
+                            </div>
+                        </div>
+
+                        <!-- Job 2 -->
+                        <div class="relative flex items-start group">
+                            <div class="absolute left-0 mt-1 h-3 w-3 rounded-full border-2 border-slate-300 bg-white z-10"></div>
+                            <div class="ml-8 w-full">
+                                <div class="flex flex-col sm:flex-row sm:justify-between sm:items-baseline mb-2">
+                                    <h4 class="text-lg font-bold text-medical-800 data-job2-title">Senior Pharmacist</h4>
+                                    <span class="text-xs font-bold px-2 py-1 bg-slate-100 text-slate-600 rounded">2015 - 2024</span>
+                                </div>
+                                <h5 class="text-md font-semibold text-slate-700 mb-2 italic data-job2-comp">Aldawaeya Pharmacies Group</h5>
+                                <ul class="list-disc list-outside ml-4 text-slate-600 text-sm space-y-1 data-job2-desc">
+                                    <!-- Content via JS -->
+                                </ul>
+                            </div>
+                        </div>
+
+                        <!-- Job 3 -->
+                        <div class="relative flex items-start group">
+                            <div class="absolute left-0 mt-1 h-3 w-3 rounded-full border-2 border-slate-300 bg-white z-10"></div>
+                            <div class="ml-8 w-full">
+                                <div class="flex flex-col sm:flex-row sm:justify-between sm:items-baseline mb-2">
+                                    <h4 class="text-lg font-bold text-medical-800 data-job3-title">Hospital Pharmacist</h4>
+                                    <span class="text-xs font-bold px-2 py-1 bg-slate-100 text-slate-600 rounded">2014</span>
+                                </div>
+                                <h5 class="text-md font-semibold text-slate-700 mb-2 italic data-job3-comp">Sohag General Hospital</h5>
+                                <p class="text-slate-600 text-sm data-job3-sum">Managed central pharmacy purchasing, quality testing, and inpatient medication validation.</p>
+                            </div>
+                        </div>
+
+                         <!-- Job 4 -->
+                         <div class="relative flex items-start group">
+                            <div class="absolute left-0 mt-1 h-3 w-3 rounded-full border-2 border-slate-300 bg-white z-10"></div>
+                            <div class="ml-8 w-full">
+                                <div class="flex flex-col sm:flex-row sm:justify-between sm:items-baseline mb-2">
+                                    <h4 class="text-lg font-bold text-medical-800 data-job4-title">Hospital Pharmacist</h4>
+                                    <span class="text-xs font-bold px-2 py-1 bg-slate-100 text-slate-600 rounded">2012 - 2013</span>
+                                </div>
+                                <h5 class="text-md font-semibold text-slate-700 mb-2 italic data-job4-comp">Military Hospital</h5>
+                                <p class="text-slate-600 text-sm data-job4-sum">Enforced strict sterilization protocols and conducted ward rounds for dosage adjustments.</p>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+        </div>
+        
+        <footer class="mt-12 text-center text-slate-400 text-sm py-6 border-t border-slate-200">
+            <p>&copy; 2026 Ahmed Mohamed Abd El Raheem. All rights reserved.</p>
+        </footer>
+
+    </main>
+
+    <script>
+        // Content Data Object
+        const content = {
+            en: {
+                name: "AHMED MOHAMED ABD EL RAHEEM",
+                title: "Senior Pharmacist | Retail Operations Specialist",
+                lic: "MOH Kuwait Licensed",
+                licStatus: "Active & Transferable",
+                loc: "Hawally, Kuwait",
+                summary: "Results-oriented Senior Pharmacist with over 12 years of comprehensive experience across high-volume retail pharmacy chains (Boots, Aldawaeya) and clinical hospital settings. Proven track record in optimizing pharmacy operations, elevating store KPIs, and leading diverse teams.",
+                skillsTitle: "Core Competencies",
+                skills: ["Pharmacy Operations", "Inventory Management", "Clinical Pharmacology", "Patient Counseling", "Store KPIs Analysis", "Staff Leadership"],
+                techTitle: "Technical Skills",
+                tech: ["Retail Pharmacy Systems (PMS)", "Hospital Information Systems (HIS)", "Microsoft Office (Excel/Word)"],
+                eduTitle: "Education",
+                degree: "Bachelor of Pharmaceutical Sciences",
+                uni: "University of Sinai, Egypt",
+                expTitle: "Professional Experience",
+                job1: {
+                    title: "Senior Pharmacist",
+                    date: "Sep 2024 - Present",
+                    comp: "Alshaya Group (Boots Pharmacy Chain)",
+                    desc: [
+                        "Spearheading daily operations in a high-traffic retail environment.",
+                        "Participating in rigorous training on <b>Advanced Communication</b> & <b>Clinical Pharmacology</b>.",
+                        "Driving store profitability by monitoring sales targets and optimizing stock levels.",
+                        "Providing expert clinical interventions to ensure medication safety."
+                    ]
+                },
+                job2: {
+                    title: "Senior Pharmacist",
+                    comp: "Aldawaeya Pharmacies Group",
+                    desc: [
+                        "Managed inventory valued at over <b>50,000 KWD</b> with strict MOH compliance.",
+                        "Successfully <b>increased daily sales by 15%</b> via strategic stock optimization.",
+                        "Launched chronic disease management initiatives (Asthma/Diabetes).",
+                        "Generated comprehensive weekly/monthly reports on sales & expiry."
+                    ]
+                },
+                job3: {
+                    title: "Hospital Pharmacist",
+                    comp: "Sohag General Hospital",
+                    sum: "Managed central pharmacy purchasing, quality testing, and inpatient medication validation."
+                },
+                job4: {
+                    title: "Hospital Pharmacist",
+                    comp: "Military Hospital",
+                    sum: "Enforced strict sterilization protocols and conducted ward rounds for dosage adjustments."
+                }
+            },
+            ar: {
+                name: "أحمد محمد عبد الرحيم",
+                title: "صيدلي أول | متخصص في عمليات الصيدلة",
+                lic: "مرخص من وزارة الصحة الكويتية",
+                licStatus: "ترخيص ساري وقابل للتحويل",
+                loc: "حولي، الكويت",
+                summary: "صيدلي أول ذو خبرة تزيد عن 12 عاماً في سلاسل الصيدليات الكبرى (بوتس، الدوائية) والمستشفيات. سجل حافل في تحسين العمليات التشغيلية للصيدلية، ورفع مؤشرات الأداء (KPIs)، وقيادة فرق العمل المتنوعة لتحقيق أهداف المبيعات مع الالتزام الصارم بمعايير سلامة الدواء.",
+                skillsTitle: "المهارات الأساسية",
+                skills: ["إدارة الصيدليات", "إدارة المخزون", "علم الأدوية السريري", "تقديم المشورة للمرضى", "تحليل مؤشرات الأداء", "قيادة الفريق"],
+                techTitle: "المهارات التقنية",
+                tech: ["أنظمة إدارة الصيدليات (PMS)", "أنظمة معلومات المستشفيات (HIS)", "مايكروسوفت أوفيس (إكسل/وورد)"],
+                eduTitle: "التعليم",
+                degree: "بكالوريوس العلوم الصيدلية",
+                uni: "جامعة سيناء، مصر",
+                expTitle: "الخبرة المهنية",
+                job1: {
+                    title: "صيدلي أول / مدير فرع",
+                    date: "سبتمبر 2024 - حتى الآن",
+                    comp: "مجموعة الشايع (صيدليات بوتس)",
+                    desc: [
+                        "قيادة العمليات اليومية في بيئة بيع بالتجزئة عالية الكثافة.",
+                        "المشاركة في دورات تدريبية دورية مكثفة حول <b>استراتيجيات التواصل المتقدمة</b> و<b>علم الأدوية السريري</b>.",
+                        "تعزيز ربحية المتجر من خلال مراقبة أهداف المبيعات وتحسين مستويات المخزون.",
+                        "تقديم استشارات متقدمة وتحديد التداخلات الدوائية لضمان سلامة المرضى."
+                    ]
+                },
+                job2: {
+                    title: "صيدلي أول",
+                    comp: "مجموعة صيدليات الدوائية",
+                    desc: [
+                        "إدارة شاملة لمخزون دوائي تتجاوز قيمته <b>50,000 دينار كويتي</b> مع الالتزام الصارم بلوائح وزارة الصحة.",
+                        "نجاح في <b>زيادة المبيعات اليومية بنسبة 15%</b> سنوياً من خلال تحسين توافر الأصناف.",
+                        "إطلاق مبادرات لإدارة الأمراض المزمنة (الربو/السكري) مما حسن التزام المرضى.",
+                        "إعداد تقارير أسبوعية وشهرية شاملة حول أداء المبيعات ومتابعة التواريخ."
+                    ]
+                },
+                job3: {
+                    title: "صيدلي مستشفى",
+                    comp: "مستشفى سوهاج العام",
+                    sum: "إدارة مشتريات الصيدلية المركزية، اختبار الجودة، والتحقق من أدوية المرضى الداخليين."
+                },
+                job4: {
+                    title: "صيدلي مستشفى",
+                    comp: "المستشفى العسكري",
+                    sum: "تطبيق بروتوكولات التعقيم الصارمة وإجراء جولات تفقدية لمراجعة الجرعات الدوائية."
+                }
+            }
+        };
+
+        let currentLang = 'en';
+
+        function renderContent() {
+            const data = content[currentLang];
+            const isAr = currentLang === 'ar';
+
+            // Text Directions & Fonts
+            document.body.dir = isAr ? 'rtl' : 'ltr';
+            document.body.className = isAr 
+                ? 'bg-slate-50 font-ar text-slate-800 transition-all duration-300' 
+                : 'bg-slate-50 font-en text-slate-800 transition-all duration-300';
+
+            // Simple Text Replacements
+            document.querySelector('.data-name').textContent = data.name;
+            document.querySelector('.data-title').textContent = data.title;
+            document.querySelector('.data-lic').textContent = data.lic;
+            document.querySelector('.data-lic-status').textContent = data.licStatus;
+            document.querySelector('.data-loc').textContent = data.loc;
+            document.querySelector('.data-summary').textContent = data.summary;
+            document.querySelector('.data-skills-title').textContent = data.skillsTitle;
+            document.querySelector('.data-tech-title').textContent = data.techTitle;
+            document.querySelector('.data-edu-title').textContent = data.eduTitle;
+            document.querySelector('.data-degree').textContent = data.degree;
+            document.querySelector('.data-uni').textContent = data.uni;
+            document.querySelector('.data-exp-title').textContent = data.expTitle;
+            
+            document.getElementById('nav-name').textContent = isAr ? 'أحمد .ع' : 'Ahmed A.';
+            document.getElementById('lang-btn-text').textContent = isAr ? 'English' : 'العربية';
+
+            // Lists Render Functions
+            const renderList = (containerId, items, isTags = false) => {
+                const container = document.getElementById(containerId);
+                container.innerHTML = '';
+                items.forEach(item => {
+                    if (isTags) {
+                        container.innerHTML += `<span class="px-3 py-1 bg-medical-50 text-medical-700 rounded-full text-sm font-semibold border border-medical-100">${item}</span>`;
+                    } else {
+                        container.innerHTML += `<li class="flex items-center gap-2"><i class="fa-solid fa-check text-medical-500 text-xs"></i> ${item}</li>`;
+                    }
+                });
+            };
+
+            renderList('skills-container', data.skills, true);
+            renderList('tech-container', data.tech, false);
+
+            // Job 1
+            document.querySelector('.data-job1-title').textContent = data.job1.title;
+            document.querySelector('.data-job1-date').textContent = data.job1.date;
+            document.querySelector('.data-job1-comp').textContent = data.job1.comp;
+            document.querySelector('.data-job1-desc').innerHTML = data.job1.desc.map(li => `<li>${li}</li>`).join('');
+
+            // Job 2
+            document.querySelector('.data-job2-title').textContent = data.job2.title;
+            document.querySelector('.data-job2-comp').textContent = data.job2.comp;
+            document.querySelector('.data-job2-desc').innerHTML = data.job2.desc.map(li => `<li>${li}</li>`).join('');
+
+            // Job 3 & 4 (Simple)
+            document.querySelector('.data-job3-title').textContent = data.job3.title;
+            document.querySelector('.data-job3-comp').textContent = data.job3.comp;
+            document.querySelector('.data-job3-sum').textContent = data.job3.sum;
+
+            document.querySelector('.data-job4-title').textContent = data.job4.title;
+            document.querySelector('.data-job4-comp').textContent = data.job4.comp;
+            document.querySelector('.data-job4-sum').textContent = data.job4.sum;
+        }
+
+        function toggleLanguage() {
+            currentLang = currentLang === 'en' ? 'ar' : 'en';
+            renderContent();
+        }
+
+        // Initialize
+        renderContent();
+    </script>
+</body>
+</html>
